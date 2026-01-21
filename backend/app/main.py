@@ -1,5 +1,4 @@
 import os
-import hashlib
 from typing import List, Optional
 
 import requests
@@ -57,10 +56,6 @@ class ChatResponse(BaseModel):
 # -----------------
 # Utilities
 # -----------------
-def _sha1(s: str) -> str:
-    return hashlib.sha1(s.encode("utf-8")).hexdigest()
-
-
 def ensure_collection(vector_size: int) -> None:
     """Create collection if missing."""
     existing = [c.name for c in qdrant.get_collections().collections]
@@ -190,6 +185,7 @@ def ingest():
     ensure_collection(vector_size=len(test_vec))
 
     total_chunks = 0
+    point_id_counter = 0
     for filename, content in docs:
         chunks = chunk_text(content)
         points = []
@@ -198,7 +194,7 @@ def ingest():
             vec = ollama_embed(chunk)
             points.append(
                 qmodels.PointStruct(
-                    id=_sha1(chunk_id),
+                    id=point_id_counter,
                     vector=vec,
                     payload={
                         "source": filename,
@@ -207,6 +203,7 @@ def ingest():
                     },
                 )
             )
+            point_id_counter += 1
         if points:
             qdrant.upsert(collection_name=QDRANT_COLLECTION, points=points)
             total_chunks += len(points)
