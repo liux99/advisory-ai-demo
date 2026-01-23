@@ -57,6 +57,12 @@ If you prefer smaller models, you can swap `llama3.1` for something lighter that
 
 Option A: click **"Ingest sample docs"** in the UI.
 
+Initial screen
+![alt text](resources/initial_screen.jpg)
+
+After documents indexing
+![alt text](resources/after_indexing.jpg)
+
 Option B: call the API directly:
 
 ```bash
@@ -64,7 +70,7 @@ curl -X POST http://localhost:8000/ingest
 ```
 
 ### 4) Ask questions
-
+![alt text](resources/asking.jpg)
 Example questions:
 - "What is the principle of least privilege?"
 - "Where should secrets be stored?"
@@ -153,13 +159,16 @@ curl -X POST http://localhost:8000/ingest
 
 ---
 
-## Next steps (if you want to extend)
-
+## Todos
+- Replace Ollama with **Azure OpenAI**
+- Use **Langchain** for AI plumbing to replace Ollama service call
+- Use **Langraph** for backend orchestration
+- Replace Qdrant with **Postgres** Vector
 - Add **Entra ID / OAuth** simulation (JWT validation) in the API
 - Add **security trimming** (per-document ACLs) to mimic enterprise RBAC
 - Add **evaluations** (golden questions set) and regression tests
 - Add **observability** (OpenTelemetry) + dashboards
-- Replace Qdrant with Azure AI Search and Ollama with Azure OpenAI for a cloud deployment
+
 
 ---
 

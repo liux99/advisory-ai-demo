@@ -14,7 +14,7 @@ OLLAMA_EMBED_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
 QDRANT_COLLECTION = os.getenv("QDRANT_COLLECTION", "docs")
 DOCS_PATH = os.getenv("DOCS_PATH", "/app/data/docs")
-CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173, http://127.0.0.1:5173").split(",")
 
 app = FastAPI(title="AI Advisory RAG Demo", version="0.1.0")
 app.add_middleware(
